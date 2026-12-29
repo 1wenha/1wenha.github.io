@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>weha · AI 工程方向的猎头</title>
+<meta name="description" content="做 AI 工程方向的猎头，主要看 AI infra、Agent 与训推工程，也覆盖大模型评测、Agent 算法与后训练。聊聊你在做什么，接下来想做什么。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%0A%20%20%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2211%22%20fill%3D%22%23E2F4E5%22/%3E%0A%20%20%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2215%22%20fill%3D%22none%22%20stroke%3D%22%238FCBA6%22%20stroke-width%3D%221.6%22%20stroke-dasharray%3D%223%204%22/%3E%0A%20%20%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2210.5%22%20fill%3D%22%23FFD35C%22%20stroke%3D%22%23E9A12E%22%20stroke-width%3D%221.8%22/%3E%0A%20%20%3Ccircle%20cx%3D%2216.5%22%20cy%3D%2218%22%20r%3D%221.8%22%20fill%3D%22%238A5A22%22/%3E%0A%20%20%3Ccircle%20cx%3D%2223.5%22%20cy%3D%2218%22%20r%3D%221.8%22%20fill%3D%22%238A5A22%22/%3E%0A%20%20%3Cpath%20d%3D%22M16%2024%20Q20%2027.5%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238A5A22%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ccircle%20cx%3D%2213.5%22%20cy%3D%2222%22%20r%3D%221.5%22%20fill%3D%22%23FF9E8B%22%20opacity%3D%22.8%22/%3E%0A%20%20%3Ccircle%20cx%3D%2226.5%22%20cy%3D%2222%22%20r%3D%221.5%22%20fill%3D%22%23FF9E8B%22%20opacity%3D%22.8%22/%3E%0A%3C/svg%3E%0A">
+<style>:root {
+  color-scheme: light dark;
+  --bg: #F3FBF2;
+  --bg-2: #E2F4E5;
+  --surface: #FFFFFF;
+  --surface-soft: #ECF8EE;
+  --border: #D0EAD7;
+  --text: #1C4A34;
+  --text-soft: #4E8265;
+  --text-faint: #7FAE92;
+  --accent: #238353;
+  --accent-strong: #1B6C43;
+  --accent-soft: #DCF3E3;
+  --crayon-yellow: #FFD35C;
+  --crayon-orange: #FF9E6B;
+  --crayon-pink: #FFB0A0;
+  --crayon-ink: #2E6B48;
+  --shadow-sm: 0 1px 3px rgba(31, 110, 68, 0.07);
+  --shadow-md: 0 6px 20px rgba(31, 110, 68, 0.10);
+  --shadow-lg: 0 18px 48px rgba(31, 110, 68, 0.13);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 999px;
+  --container: 1100px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+  --mono: "SFMono-Regular", Consolas, Menlo, "Cascadia Code", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0A1D15;
+    --bg-2: #0D2A1D;
+    --surface: #0E271C;
+    --surface-soft: #123524;
+    --border: #245238;
+    --text: #E9F7EE;
+    --text-soft: #A2D6B7;
+    --text-faint: #73AC8B;
+    --accent: #6FD79C;
+    --accent-strong: #8FE6B4;
+    --accent-soft: #174A31;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img, svg { display: block; max-width: 100%; }
+.container { position: relative; width: min(100% - 40px, var(--container)); margin: 0 auto; }
+
+/* ---------- 原创蜡笔涂鸦贴纸 ---------- */
+.sticker-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.sticker {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  transform: rotate(var(--tilt, 0deg));
+  filter: drop-shadow(0 3px 0 rgba(28, 74, 52, 0.07));
+}
+.sticker--float { animation: sticker-bob 6s ease-in-out infinite; }
+@keyframes sticker-bob {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+  50% { transform: translateY(-6px) rotate(var(--tilt, 0deg)); }
+}
+.hero-content { z-index: 2; }
+.hero .sticker--sun   { top: 30px;   right: 7%;  width: 86px; height: 86px; --tilt: 9deg; }
+.hero .sticker--cloud { top: 116px;  left: 5%;   width: 94px; height: 94px; --tilt: -7deg; }
+.hero .sticker--star  { bottom: 74px; right: 12%; width: 52px; height: 52px; --tilt: 14deg; }
+.hero .sticker--dino  { bottom: 26px; left: 8%;   width: 88px; height: 88px; --tilt: -5deg; }
+.section .sticker--corner { top: -24px; right: -14px; width: 76px; height: 76px; --tilt: 10deg; }
+.section .sticker--edge    { top: 6px;  left: -32px; width: 64px; height: 64px; --tilt: -9deg; }
+.intro-card { z-index: 1; }
+.intro-card .sticker--crayon { top: -26px; right: -14px; width: 76px; height: 76px; --tilt: 18deg; }
+.connect-box { position: relative; }
+.connect-box .sticker--bubble { top: -34px; right: -18px; width: 94px; height: 94px; --tilt: 7deg; }
+.footer { position: relative; }
+.footer .sticker--heart { top: 16px; right: 8%; width: 46px; height: 46px; --tilt: 12deg; }
+.crayon-note {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 5px 15px;
+  border: 2px dashed #E9A12E;
+  border-radius: 14px 10px 16px 9px;
+  background: #FFF6D8;
+  color: #8A5A22;
+  font-size: 13.5px;
+  font-weight: 650;
+  transform: rotate(-2deg);
+}
+@media (prefers-color-scheme: dark) {
+  .sticker { opacity: 0.9; }
+  .crayon-note { background: #2A3A22; color: #FFD98A; border-color: #B98B3A; }
+}
+
+/* ---------- header ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner { display: flex; align-items: center; gap: 28px; height: 72px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -0.4px; color: var(--text); }
+.logo:hover { text-decoration: none; }
+.logo-mark { width: 30px; height: 30px; flex: none; }
+.nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.nav-link { padding: 8px 12px; border-radius: var(--radius-sm); color: var(--text-soft); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.nav-link:hover { background: var(--surface-soft); color: var(--text); text-decoration: none; }
+.nav-link.active { color: var(--accent); }
+.header-cta {
+  margin-left: 10px;
+  padding: 9px 18px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.header-cta:hover { background: var(--accent-strong); color: #FFFFFF; text-decoration: none; }
+@media (prefers-color-scheme: dark) { .header-cta { color: #081A10; } }
+.mobile-toggle { display: none; margin-left: auto; width: 40px; height: 40px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); cursor: pointer; }
+.mobile-toggle span { display: block; width: 18px; height: 2px; margin: 4px auto; background: var(--text); border-radius: 2px; }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 92px 0 96px;
+  background: radial-gradient(900px 520px at 78% 8%, #FFFFFF 0%, rgba(255,255,255,0) 70%), linear-gradient(160deg, var(--bg) 0%, var(--bg-2) 100%);
+}
+@media (prefers-color-scheme: dark) {
+  .hero { background: radial-gradient(900px 520px at 78% 8%, rgba(52,140,88,0.32) 0%, rgba(42,91,140,0) 70%), linear-gradient(160deg, var(--bg) 0%, var(--bg-2) 100%); }
+}
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(70% 70% at 50% 45%, #000 0%, transparent 100%);
+}
+.hero-deco { position: absolute; pointer-events: none; opacity: 0.55; }
+.hero-deco.right { top: 30px; right: -40px; width: 360px; }
+.hero-deco.left { bottom: 10px; left: -50px; width: 260px; }
+.hero-content { position: relative; text-align: center; max-width: 860px; margin: 0 auto; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 7px 16px; border: 1px solid var(--border); border-radius: var(--radius-full);
+  background: var(--surface); color: var(--accent);
+  font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 1.1px;
+  box-shadow: var(--shadow-sm);
+}
+.hero-badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.hero-title { margin: 30px 0 18px; font-size: clamp(38px, 6vw, 64px); font-weight: 800; line-height: 1.18; letter-spacing: -2px; }
+.hero-title .accent { color: var(--accent); }
+.hero-subtitle { margin: 0; color: var(--text-soft); font-size: clamp(16px, 2vw, 19px); }
+.hero-cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 24px; border-radius: var(--radius-full); font-size: 15px; font-weight: 600; transition: transform 150ms ease, background 150ms ease; }
+.btn:hover { text-decoration: none; transform: translateY(-2px); }
+.btn-primary { background: var(--accent); color: #FFFFFF; box-shadow: var(--shadow-md); }
+.btn-primary:hover { background: var(--accent-strong); color: #FFFFFF; }
+.btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+.btn-secondary:hover { color: var(--accent); }
+@media (prefers-color-scheme: dark) { .btn-primary { color: #081A10; } .btn-primary:hover { color: #081A10; } }
+.hero-quote {
+  display: flex; align-items: flex-start; gap: 14px;
+  max-width: 620px; margin: 44px auto 0; padding: 20px 26px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg); text-align: left; color: var(--text-soft); font-size: 15px;
+}
+.hero-quote .mark { color: var(--accent); font-size: 30px; line-height: 1; font-weight: 700; }
+.hero-meta { margin-top: 26px; font-family: var(--mono); font-size: 12px; color: var(--text-faint); letter-spacing: 0.6px; }
+
+/* ---------- sections ---------- */
+.section { padding: 88px 0; }
+.section.alt { background: var(--surface-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.section-head { max-width: 720px; margin: 0 auto 48px; text-align: center; }
+.eyebrow { display: inline-block; margin-bottom: 14px; color: var(--accent); font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; }
+.section-title { margin: 0 0 14px; font-size: clamp(28px, 4vw, 40px); font-weight: 750; letter-spacing: -1.2px; line-height: 1.3; }
+.section-title::after {
+  content: ""; display: block; width: 96px; height: 9px; margin: 8px auto 0;
+  background: no-repeat center / 96px 9px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 9'%3E%3Cpath d='M3 6 C18 1 30 8 46 4.5 S74 1 93 6' fill='none' stroke='%23F5BE45' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.section-lead { margin: 0; color: var(--text-soft); font-size: 16px; }
+
+.grid { display: grid; gap: 18px; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 28px 30px; box-shadow: var(--shadow-sm);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.card-icon { width: 38px; height: 38px; flex: none; border-radius: 12px; background: var(--accent-soft); display: grid; place-items: center; color: var(--accent); font-family: var(--mono); font-size: 14px; font-weight: 700; }
+.card-label { font-family: var(--mono); font-size: 11px; letter-spacing: 1px; color: var(--text-faint); text-transform: uppercase; }
+.card h3 { margin: 0 0 10px; font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+.card p { margin: 0; color: var(--text-soft); font-size: 15px; }
+.card .open { display: block; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); color: var(--accent); font-size: 13.5px; font-weight: 600; }
+.card-featured { background: var(--surface-soft); box-shadow: var(--shadow-md); }
+.card-featured .card-icon { background: var(--accent); color: #FFFFFF; }
+@media (prefers-color-scheme: dark) { .card-featured .card-icon { color: #081A10; } }
+.sub-list { list-style: none; margin: 0; padding: 0; }
+.sub-list li { position: relative; padding-left: 15px; margin: 10px 0; color: var(--text-soft); font-size: 14px; line-height: 1.65; }
+.sub-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: 0.6; }
+.sub-list strong { color: var(--text); font-weight: 650; }
+#focus .card { display: flex; flex-direction: column; }
+#focus .card > .sub-list { margin-bottom: 12px; }
+#focus .card .open { margin-top: auto; }
+.card-cross { background: var(--surface-soft); border: 1px dashed var(--accent); }
+.card-cross .card-label { color: var(--accent); }
+.card-note { margin: 0 0 8px; padding-left: 15px; font-size: 12.5px; line-height: 1.55; color: var(--text-faint); }
+
+/* ---------- intro ---------- */
+.intro-card {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 44px 50px 30px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.intro-mark {
+  position: absolute; top: 8px; left: 30px;
+  color: var(--accent); opacity: 0.22;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 72px; font-weight: 700; line-height: 1;
+  pointer-events: none;
+}
+.intro-text { position: relative; margin: 0; font-size: 17px; line-height: 2.05; letter-spacing: 0.2px; color: var(--text); }
+.intro-foot {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border);
+}
+.intro-sign { font-family: var(--mono); font-size: 11.5px; letter-spacing: 1.1px; color: var(--text-faint); text-transform: uppercase; }
+.intro-link { font-size: 14px; font-weight: 650; }
+
+.numbered { counter-reset: item; }
+.number-item { position: relative; padding-top: 8px; }
+.number-item .num { display: block; font-family: var(--mono); font-size: 34px; font-weight: 700; color: var(--accent); line-height: 1.2; opacity: 0.85; }
+.number-item h3 { margin: 12px 0 10px; font-size: 19px; font-weight: 700; }
+.number-item p { margin: 0; color: var(--text-soft); font-size: 15px; }
+
+.who-card { cursor: default; }
+.who-card .tag { display: inline-block; margin-bottom: 14px; padding: 4px 12px; border-radius: var(--radius-full); background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; }
+.who-card h3 { margin: 0 0 12px; font-size: 19px; font-weight: 700; }
+.who-card p { margin: 0; color: var(--text-soft); font-size: 14.5px; }
+
+/* ---------- teams / roles ---------- */
+.section.teams { background: linear-gradient(180deg, var(--bg-2) 0%, var(--surface-soft) 100%); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.teams-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 34px; }
+.filter-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px; border: 1px solid var(--border); border-radius: var(--radius-full);
+  background: var(--surface); color: var(--text-soft);
+  font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+.filter-chip span { font-family: var(--mono); font-size: 11.5px; color: var(--text-faint); }
+.filter-chip:hover { border-color: var(--accent); color: var(--accent); }
+.filter-chip.is-active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; box-shadow: var(--shadow-sm); }
+.filter-chip.is-active span { color: rgba(255, 255, 255, 0.82); }
+@media (prefers-color-scheme: dark) {
+  .filter-chip.is-active { color: #081A10; }
+  .filter-chip.is-active span { color: rgba(8, 26, 16, 0.7); }
+}
+.teams-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.team-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 24px 26px; box-shadow: var(--shadow-sm);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.team-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.team-card.is-hidden { display: none; }
+.team-head { display: flex; align-items: flex-start; gap: 14px; padding-bottom: 15px; margin-bottom: 12px; border-bottom: 1px dashed var(--border); }
+.team-index { flex: none; width: 36px; height: 36px; border-radius: 11px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-family: var(--mono); font-size: 13px; font-weight: 700; }
+.team-id h3 { margin: 0 0 3px; font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+.team-city { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-faint); }
+.team-city::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: 0.6; }
+.role-list { list-style: none; margin: 0; padding: 0; }
+.role-item { padding: 11px 0; border-bottom: 1px solid var(--border); }
+.role-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.role-name { display: block; margin-bottom: 5px; color: var(--text); font-size: 14px; font-weight: 650; }
+.role-item p { margin: 0; color: var(--text-soft); font-size: 13.5px; line-height: 1.7; }
+.teams-note { max-width: 840px; margin: 26px auto 0; padding: 16px 20px; border: 1px dashed var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-soft); font-size: 13.5px; line-height: 1.75; text-align: center; }
+
+/* ---------- connect ---------- */
+.connect { text-align: center; }
+.connect-box { max-width: 720px; margin: 0 auto; padding: 44px 40px; background: var(--surface); border: 1px solid var(--border); border-radius: 28px; box-shadow: var(--shadow-lg); }
+.connect-box h3 { margin: 0 0 12px; font-size: 26px; font-weight: 750; }
+.connect-box p { margin: 0 0 26px; color: var(--text-soft); }
+.email-btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 30px; border-radius: var(--radius-full); background: var(--accent); color: #FFFFFF; font-size: 17px; font-weight: 650; font-family: var(--mono); box-shadow: var(--shadow-md); }
+.email-btn:hover { background: var(--accent-strong); color: #FFFFFF; text-decoration: none; }
+@media (prefers-color-scheme: dark) { .email-btn, .email-btn:hover { color: #081A10; } }
+.hero-wechat { margin: 18px 0 0; font-size: 14px; color: var(--text-soft); }
+.hero-wechat code { font-family: var(--mono); font-size: 14px; font-weight: 650; color: var(--accent); background: var(--accent-soft); padding: 3px 9px; border-radius: 8px; }
+.wechat-row { display: flex; width: fit-content; max-width: 100%; margin: 22px auto 8px; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; padding: 10px 16px; border-radius: var(--radius-full); background: var(--surface-soft); border: 1px solid var(--border); }
+.wechat-label { font-size: 13px; color: var(--text-faint); letter-spacing: 0.3px; }
+.wechat-id { font-family: var(--mono); font-size: 16px; font-weight: 650; letter-spacing: 0.5px; color: var(--text); }
+.copy-btn { padding: 6px 14px; border-radius: var(--radius-full); border: 1px solid var(--border); background: var(--surface); color: var(--accent); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.copy-btn:hover { border-color: var(--accent); }
+.copy-btn.copied { color: var(--accent-strong); border-color: var(--accent-strong); }
+.connect-box p.wechat-hint { margin: 0 0 20px; font-size: 13px; color: var(--text-faint); }
+.privacy { margin-top: 26px; padding: 18px 20px; border-radius: var(--radius-md); background: var(--surface-soft); border: 1px dashed var(--border); color: var(--text-soft); font-size: 14px; text-align: left; }
+.connect-links { margin-top: 22px; font-size: 14px; color: var(--text-faint); }
+.connect-links a { color: var(--text-soft); }
+
+/* ---------- phone reveal ---------- */
+.header-cta, .btn-primary, .email-btn { font-family: inherit; border: 0; cursor: pointer; }
+.email-alt { margin: 14px 0 0; font-size: 13px; color: var(--text-faint); }
+.email-alt a { color: var(--text-soft); }
+.phone-modal { display: none; position: fixed; inset: 0; z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+.phone-modal.open { display: flex; }
+.phone-backdrop { position: absolute; inset: 0; background: rgba(8, 42, 26, 0.45); backdrop-filter: blur(3px); }
+.phone-card { position: relative; width: min(100%, 420px); padding: 36px 32px 30px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lg); text-align: center; animation: phone-in 180ms ease-out; }
+@keyframes phone-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+.phone-close { position: absolute; top: 12px; right: 14px; width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 50%; background: var(--surface-soft); color: var(--text-soft); font-size: 20px; line-height: 1; cursor: pointer; }
+.phone-close:hover { color: var(--accent); border-color: var(--accent); }
+.phone-card:focus { outline: none; }
+.phone-number:focus-visible, .phone-close:focus-visible, .phone-call:focus-visible, .phone-actions .copy-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.phone-eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 1.4px; color: var(--text-faint); }
+.phone-card h3 { margin: 10px 0 8px; font-size: 24px; font-weight: 750; }
+.phone-lead { margin: 0 0 22px; color: var(--text-soft); font-size: 14px; }
+.phone-number { display: block; font-family: var(--mono); font-size: clamp(28px, 7vw, 36px); font-weight: 700; letter-spacing: 1.5px; color: var(--accent); text-decoration: none; }
+.phone-number:hover { text-decoration: underline; }
+.phone-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 22px 0 18px; }
+.phone-call { display: inline-flex; align-items: center; padding: 8px 18px; border-radius: var(--radius-full); background: var(--accent); color: #FFFFFF; font-size: 14px; font-weight: 600; }
+.phone-call:hover { background: var(--accent-strong); color: #FFFFFF; text-decoration: none; }
+.phone-note { margin: 0; padding-top: 16px; border-top: 1px dashed var(--border); color: var(--text-faint); font-size: 12.5px; line-height: 1.6; text-align: left; }
+.phone-wechat { cursor: default; }
+.phone-wechat .wechat-id { font-size: 18px; }
+.phone-fallback { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); text-align: left; }
+.phone-fallback summary { cursor: pointer; color: var(--text-faint); font-size: 13px; list-style: none; }
+.phone-fallback summary::-webkit-details-marker { display: none; }
+.phone-fallback summary::before { content: "+ "; font-family: var(--mono); color: var(--accent); }
+.phone-fallback[open] summary::before { content: "− "; }
+.phone-fallback summary:hover { color: var(--accent); }
+.phone-fallback .phone-number { font-size: clamp(22px, 6vw, 28px); margin: 14px 0 12px; }
+body.phone-open { overflow: hidden; }
+@media (prefers-color-scheme: dark) { .phone-backdrop { background: rgba(2, 18, 10, 0.65); } .phone-call, .phone-call:hover { color: #081A10; } }
+@media (max-width: 420px) { .phone-card { padding: 32px 22px 26px; } }
+
+/* ---------- footer ---------- */
+.footer { padding: 48px 0 40px; border-top: 1px solid var(--border); background: var(--surface-soft); text-align: center; }
+.footer .slogan { margin: 0 0 10px; font-size: 17px; font-weight: 650; }
+.footer .meta { margin: 0 0 18px; color: var(--text-faint); font-size: 13px; }
+.footer-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; font-size: 13px; }
+.footer-nav a { color: var(--text-soft); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .nav { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 2px; margin: 0; padding: 12px 20px 18px; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md); }
+  .nav.open { display: flex; }
+  .nav-link { padding: 11px 14px; }
+  .header-cta { margin: 8px 0 0; text-align: center; }
+  .mobile-toggle { display: block; }
+  .grid-2, .grid-3, .grid-4, .teams-grid { grid-template-columns: 1fr; }
+  .teams-filters { gap: 8px; margin-bottom: 26px; }
+  .section { padding: 64px 0; }
+  .hero { padding: 64px 0 72px; }
+  .hero-deco { display: none; }
+  .hero .sticker--sun { top: 12px; right: 4%; width: 58px; height: 58px; }
+  .hero .sticker--cloud { top: 54px; left: 2%; width: 62px; height: 62px; }
+  .hero .sticker--star { bottom: 54px; right: 5%; width: 38px; height: 38px; }
+  .hero .sticker--dino { display: none; }
+  .section .sticker--corner, .section .sticker--edge,
+  .intro-card .sticker--crayon, .connect-box .sticker--bubble { display: none; }
+  .footer .sticker--heart { right: 3%; width: 36px; height: 36px; }
+  .connect-box { padding: 32px 22px; }
+  .email-btn { font-size: 14px; padding: 13px 20px; word-break: break-all; }
+  .intro-card { padding: 34px 26px 24px; }
+  .intro-mark { top: 4px; left: 18px; font-size: 56px; }
+  .intro-text { font-size: 16px; line-height: 1.95; }
+}
+
+@media (max-width: 420px) {
+  .hero-badge { font-size: 10px; letter-spacing: 0.5px; padding: 6px 12px; }
+  .hero-title { font-size: 34px; letter-spacing: -1px; }
+  .hero-quote { padding: 16px 18px; font-size: 14px; }
+  .btn { padding: 12px 18px; font-size: 14px; }
+  .section-title { letter-spacing: -0.6px; }
+  .intro-card { padding: 30px 20px 22px; }
+  .intro-text { font-size: 15.5px; line-height: 1.9; }
+  .intro-sign { letter-spacing: 0.3px; }
+  .filter-chip { padding: 7px 12px; font-size: 12.5px; }
+  .team-card { padding: 20px 18px; }
+}
+
+/* ---------- 让页面活一点：入场、随手记、悬浮工作台、彩蛋 ---------- */
+.js-reveal .reveal { opacity: 0; transform: translateY(16px); transition: opacity 560ms ease, transform 560ms ease; }
+.js-reveal .reveal.is-visible { opacity: 1; transform: none; }
+.hero-content { animation: hero-in 620ms ease-out both; }
+@keyframes hero-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.scribble-bar {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px;
+  width: fit-content; max-width: 100%; margin: 0 auto 26px; padding: 9px 18px;
+  border: 2px dashed #E9A12E; border-radius: 16px 12px 18px 11px;
+  background: #FFF6D8; color: #8A5A22; font-family: inherit; font-size: 14px; cursor: pointer;
+  transform: rotate(-1deg); box-shadow: var(--shadow-sm);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.scribble-bar:hover { transform: rotate(0deg) translateY(-2px); box-shadow: var(--shadow-md); }
+.scribble-quill { width: 22px; height: 22px; flex: none; }
+.scribble-label { font-weight: 700; font-size: 12px; letter-spacing: 1px; padding: 2px 9px; border-radius: 999px; background: #FFE39B; }
+.scribble-text { font-weight: 600; }
+.scribble-hint { font-size: 12px; opacity: 0.7; }
+.scribble-text.swap { animation: scribble-swap 320ms ease; }
+@keyframes scribble-swap { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@media (prefers-color-scheme: dark) {
+  .scribble-bar { background: #2A3A22; color: #FFD98A; border-color: #B98B3A; }
+  .scribble-label { background: #3E4B2A; }
+}
+
+@keyframes card-pop { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+.team-card.card-pop { animation: card-pop 280ms ease-out; }
+
+.sticker[data-easter] { pointer-events: auto; cursor: pointer; }
+.sticker[data-easter]:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 12px; }
+
+.dock { position: fixed; right: 22px; bottom: 22px; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.dock-toggle {
+  position: relative; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--accent); box-shadow: var(--shadow-lg); cursor: pointer;
+  display: grid; place-items: center; transition: transform 180ms ease, background 180ms ease;
+  animation: dock-breathe 3.4s ease-in-out infinite;
+}
+.dock-toggle:hover { transform: scale(1.08) rotate(-6deg); background: var(--accent-strong); }
+.dock-toggle svg { width: 40px; height: 40px; }
+@keyframes dock-breathe { 0%, 100% { box-shadow: var(--shadow-lg); } 50% { box-shadow: 0 18px 48px rgba(31, 110, 68, 0.28); } }
+.dock-tip {
+  position: absolute; right: 64px; top: 50%; transform: translateY(-50%);
+  padding: 5px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
+  color: var(--text-soft); font-size: 12.5px; font-weight: 600; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity 180ms ease;
+}
+.dock-toggle:hover .dock-tip, .dock-toggle:focus-visible .dock-tip { opacity: 1; }
+.dock-panel {
+  width: 264px; padding: 18px 18px 16px; border-radius: 20px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+  opacity: 0; transform: translateY(10px) scale(0.97); pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+.dock.open .dock-panel { opacity: 1; transform: none; pointer-events: auto; }
+.dock-head { display: flex; align-items: center; justify-content: space-between; }
+.dock-title { font-size: 16px; font-weight: 750; }
+.dock-close { width: 26px; height: 26px; border: 1px solid var(--border); border-radius: 50%; background: var(--surface-soft); color: var(--text-soft); font-size: 17px; line-height: 1; cursor: pointer; }
+.dock-close:hover { color: var(--accent); border-color: var(--accent); }
+.dock-note { margin: 8px 0 14px; font-size: 12.5px; color: var(--text-faint); }
+.dock-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.dock-links a { padding: 8px 6px; border-radius: 10px; background: var(--surface-soft); color: var(--text-soft); font-size: 13px; font-weight: 600; text-align: center; }
+.dock-links a:hover { background: var(--accent-soft); color: var(--accent); text-decoration: none; }
+.dock-actions { display: flex; gap: 8px; margin-top: 12px; }
+.dock-mini { flex: 1; padding: 8px 6px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.dock-mini-primary { border: 0; background: var(--accent); color: #FFFFFF; }
+.dock-mini-primary:hover { background: var(--accent-strong); }
+.dock-top { width: 100%; margin-top: 10px; padding: 6px; border: 0; background: none; color: var(--text-faint); font-family: inherit; font-size: 12px; cursor: pointer; }
+.dock-top:hover { color: var(--accent); }
+@media (prefers-color-scheme: dark) { .dock-mini-primary { color: #081A10; } }
+
+.toast {
+  position: fixed; left: 50%; bottom: 32px; transform: translate(-50%, 14px);
+  z-index: 110; max-width: min(90vw, 420px); padding: 12px 20px;
+  border: 2px dashed #E9A12E; border-radius: 16px 12px 18px 11px;
+  background: #FFF6D8; color: #8A5A22; font-size: 14px; font-weight: 600; text-align: center;
+  box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-color-scheme: dark) { .toast { background: #2A3A22; color: #FFD98A; border-color: #B98B3A; } }
+
+@media (max-width: 420px) {
+  .dock { right: 14px; bottom: 14px; }
+  .dock-toggle { width: 50px; height: 50px; }
+  .dock-toggle svg { width: 36px; height: 36px; }
+  .dock-panel { width: min(264px, calc(100vw - 28px)); }
+  .scribble-hint { display: none; }
+  .scribble-bar { font-size: 13px; padding: 8px 14px; }
+}
+
+/* ---------- 借来的亮点：方向快捷入口 / 30 秒速览 / 伪代码 / 三条原则 ---------- */
+.quick-asks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+.quick-asks a {
+  padding: 7px 15px; border-radius: var(--radius-full); border: 1px dashed var(--border);
+  background: var(--surface); color: var(--text-soft); font-size: 13px; font-weight: 600;
+  transition: border-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+.quick-asks a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; transform: translateY(-2px); }
+
+.snapshot { position: relative; width: 100%; margin: 52px auto 0; padding: 26px 28px 24px; border: 2px dashed var(--border); border-radius: 22px 14px 24px 16px; background: var(--surface); box-shadow: var(--shadow-md); transform: rotate(-0.4deg); }
+.snapshot::before { content: ""; position: absolute; top: -13px; left: 26px; width: 74px; height: 26px; background: repeating-linear-gradient(90deg, #FFD35C 0 8px, #FFE9A8 8px 16px); border: 1px solid rgba(160,120,30,.25); border-radius: 3px; transform: rotate(-3deg); }
+.snapshot-label { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: .2px; margin-bottom: 18px; }
+.snapshot-label span { color: var(--text-faint); font-weight: 500; font-size: 12px; }
+.snapshot-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.snapshot-item { padding-left: 14px; border-left: 3px solid var(--accent-soft); }
+.snapshot-k { display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; color: var(--text-faint); text-transform: uppercase; }
+.snapshot-item strong { display: block; margin-bottom: 5px; font-size: 15px; color: var(--text); }
+.snapshot-item em { font-style: normal; font-size: 12.5px; line-height: 1.6; color: var(--text-soft); }
+
+.code-card { max-width: 820px; margin: 30px auto 0; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--surface); box-shadow: var(--shadow-sm); }
+.code-head { display: flex; align-items: center; gap: 12px; padding: 11px 16px; background: var(--surface-soft); border-bottom: 1px solid var(--border); }
+.code-dots { display: inline-flex; gap: 6px; }
+.code-dots i { width: 10px; height: 10px; border-radius: 50%; background: #FFB0A0; }
+.code-dots i:nth-child(2) { background: #FFD35C; }
+.code-dots i:nth-child(3) { background: #8AD49F; }
+.code-name { font-family: var(--mono); font-size: 12.5px; color: var(--text-soft); }
+.code-tag { margin-left: auto; font-size: 11px; color: var(--text-faint); }
+.code-body { margin: 0; padding: 20px 22px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.9; color: var(--text); }
+.code-body .c-key { color: #C05B7A; }
+.code-body .c-str { color: var(--accent-strong); }
+.code-body .c-var { color: #2E7BA6; }
+.code-body .c-com { color: var(--text-faint); }
+@media (prefers-color-scheme: dark) {
+  .code-body .c-key { color: #F0A0BC; }
+  .code-body .c-var { color: #8FCBE8; }
+}
+
+.before-talk { margin: 6px 0 22px; padding: 18px 20px; border: 2px dashed #E9A12E; border-radius: 16px 12px 18px 11px; background: #FFF6D8; color: #8A5A22; text-align: center; transform: rotate(.5deg); }
+.before-talk-label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; letter-spacing: .5px; }
+.before-talk p { margin: 0 !important; font-size: 14px; line-height: 1.6; color: #8A5A22 !important; }
+@media (prefers-color-scheme: dark) { .before-talk { background: #2A3A22; color: #FFD98A; border-color: #B98B3A; } .before-talk p { color: #FFD98A !important; } }
+
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 22px; text-align: left; }
+.principle { padding: 16px 16px 14px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-soft); }
+.principle-mark { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-bottom: 8px; border-radius: 50%; background: var(--accent); color: #FFFFFF; font-size: 13px; font-weight: 700; }
+@media (prefers-color-scheme: dark) { .principle-mark { color: #081A10; } }
+.principle strong { display: block; margin-bottom: 5px; font-size: 15px; color: var(--text); }
+.principle p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--text-soft); }
+@media (max-width: 860px) {
+  .snapshot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .principles { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .snapshot { padding: 22px 18px; margin-top: 42px; }
+  .snapshot-grid { grid-template-columns: 1fr; gap: 12px; }
+  .quick-asks a { font-size: 12px; padding: 6px 12px; }
+  .code-body { font-size: 11.5px; padding: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .card { transition: none; }
+  .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
+  .hero-content, .sticker--float, .dock-toggle, .team-card.card-pop, .scribble-text.swap { animation: none; }
+  .dock-panel, .toast, .dock-toggle { transition: none; }
+  .snapshot { transform: none; }
+  .before-talk { transform: none; }
+  .quick-asks a { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<svg class="sticker-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="st-sun" viewBox="0 0 100 100">
+    <g stroke="#E9A12E" stroke-width="5.5" stroke-linecap="round" opacity=".9">
+      <path d="M50 5 L50 15"/><path d="M50 85 L50 95"/><path d="M5 50 L15 50"/><path d="M85 50 L95 50"/>
+      <path d="M18 18 L25 25"/><path d="M75 75 L82 82"/><path d="M82 18 L75 25"/><path d="M25 75 L18 82"/>
+    </g>
+    <path d="M50 21 C67 21 79 33 79 50 C79 67 66 79 50 79 C33 79 21 67 21 50 C21 33 34 21 50 21 Z" fill="#FFD35C" stroke="#E9A12E" stroke-width="4.5"/>
+    <path d="M32 36 C38 30 46 28 52 29" fill="none" stroke="#FFF0BD" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    <g fill="#9A5F22"><circle cx="40" cy="47" r="3.2"/><circle cx="60" cy="47" r="3.2"/></g>
+    <path d="M40 60 Q50 69 60 60" fill="none" stroke="#9A5F22" stroke-width="3.4" stroke-linecap="round"/>
+    <g fill="#FF9E8B" opacity=".75"><circle cx="32" cy="56" r="4.2"/><circle cx="68" cy="56" r="4.2"/></g>
+  </symbol>
+
+  <symbol id="st-cloud" viewBox="0 0 100 100">
+    <path d="M23 68 C11 68 9 54 19 49 C17 35 31 26 43 33 C49 20 69 22 74 36 C88 34 93 52 82 61 C81 68 76 71 68 71 L30 71 C26 71 24 70 23 68 Z" fill="#FFFFFF" stroke="#4FA978" stroke-width="4.2" stroke-linejoin="round"/>
+    <path d="M28 40 C34 34 40 34 44 36" fill="none" stroke="#DFF3E5" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#2E6B48"><circle cx="41" cy="52" r="3"/><circle cx="61" cy="52" r="3"/></g>
+    <path d="M43 60 Q51 66 59 60" fill="none" stroke="#2E6B48" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#FFB0A0" opacity=".8"><circle cx="32" cy="58" r="4"/><circle cx="69" cy="58" r="4"/></g>
+  </symbol>
+
+  <symbol id="st-star" viewBox="0 0 100 100">
+    <path d="M50 9 L61 37 L91 39 L68 58 L76 88 L50 71 L24 88 L32 58 L9 39 L39 37 Z" fill="#FFD35C" stroke="#E9A12E" stroke-width="4.5" stroke-linejoin="round"/>
+    <g fill="#9A5F22"><circle cx="43" cy="49" r="2.6"/><circle cx="58" cy="49" r="2.6"/></g>
+    <path d="M44 58 Q50 63 56 58" fill="none" stroke="#9A5F22" stroke-width="2.6" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="st-sprout" viewBox="0 0 100 100">
+    <path d="M50 79 C50 62 48 50 46 38" fill="none" stroke="#3E9B63" stroke-width="5" stroke-linecap="round"/>
+    <path d="M47 53 C29 51 23 39 26 28 C40 28 49 39 47 53 Z" fill="#8AD49F" stroke="#3E9B63" stroke-width="3.6" stroke-linejoin="round"/>
+    <path d="M50 46 C66 44 74 32 72 22 C58 24 50 34 50 46 Z" fill="#B4E7BE" stroke="#3E9B63" stroke-width="3.6" stroke-linejoin="round"/>
+    <path d="M23 81 C38 75 62 75 77 81" fill="none" stroke="#C99B5C" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#C99B5C"><circle cx="33" cy="89" r="2.2"/><circle cx="62" cy="89" r="2.2"/></g>
+  </symbol>
+
+  <symbol id="st-dino" viewBox="0 0 100 100">
+    <path d="M30 33 L34 22 L40 30 M45 27 L49 16 L55 26 M59 27 L64 18 L69 29" fill="none" stroke="#E9A12E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M22 73 C16 65 18 55 26 51 C26 37 38 28 54 28 C70 28 80 38 80 52 L80 70 C80 78 74 82 66 82 L34 82 C28 82 24 79 22 73 Z" fill="#93D9A4" stroke="#3E9B63" stroke-width="4.2" stroke-linejoin="round"/>
+    <path d="M32 38 C40 33 50 32 58 34" fill="none" stroke="#C6EED2" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="59" cy="46" r="4.2" fill="#2E6B48"/>
+    <circle cx="60.2" cy="44.8" r="1.3" fill="#FFFFFF"/>
+    <path d="M62 59 Q69 65 76 59" fill="none" stroke="#2E6B48" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="44" cy="59" r="4.4" fill="#FFB0A0" opacity=".8"/>
+    <path d="M37 82 L35 91 M63 82 L65 91" fill="none" stroke="#3E9B63" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="st-crayon" viewBox="0 0 100 100">
+    <g transform="rotate(26 50 50)">
+      <path d="M38 22 L50 8 L62 22 Z" fill="#FFD35C" stroke="#D8683C" stroke-width="3.6" stroke-linejoin="round"/>
+      <rect x="38" y="22" width="24" height="60" rx="4" fill="#FF9E6B" stroke="#D8683C" stroke-width="3.6"/>
+      <rect x="41" y="42" width="18" height="27" rx="2" fill="#FFF3D6" opacity=".65"/>
+      <path d="M44 48 V64 M56 48 V64" stroke="#D8683C" stroke-width="2" opacity=".45" stroke-linecap="round"/>
+    </g>
+  </symbol>
+
+  <symbol id="st-bubble" viewBox="0 0 100 100">
+    <path d="M10 20 C10 12 16 9 24 9 L78 9 C86 9 92 13 92 21 L92 57 C92 65 86 69 78 69 L42 69 L26 88 L28 69 L24 69 C16 69 10 65 10 57 Z" fill="#FFF6D8" stroke="#E9A12E" stroke-width="4" stroke-linejoin="round"/>
+    <text x="51" y="46" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#8A5A22">来聊聊呀</text>
+  </symbol>
+
+  <symbol id="st-heart" viewBox="0 0 100 100">
+    <path d="M50 86 C18 65 11 46 20 33 C29 20 43 25 50 38 C57 25 71 20 80 33 C89 46 82 65 50 86 Z" fill="#FFB0A0" stroke="#E2786A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M28 40 C31 34 36 32 40 33" fill="none" stroke="#FFD9CF" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+<header class="header">
+  <div class="container header-inner">
+    <a href="#about" class="logo">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="17" fill="none" stroke="#8FCBA6" stroke-width="1.8" stroke-dasharray="3 4" opacity=".8"/>
+        <circle cx="20" cy="20" r="11" fill="#DCF3E3" stroke="#238353" stroke-width="1.8"/>
+        <circle cx="16" cy="17.5" r="2" fill="#238353"/><circle cx="24" cy="17.5" r="2" fill="#238353"/>
+        <path d="M15.5 24 Q20 28 24.5 24" fill="none" stroke="#238353" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      weha
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#about" class="nav-link active">关于我</a>
+      <a href="#focus" class="nav-link">关注方向</a>
+      <a href="#intro" class="nav-link">自我介绍</a>
+      <a href="#who" class="nav-link">和谁聊</a>
+      <a href="#teams" class="nav-link">团队地图</a>
+      <a href="#why" class="nav-link">怎么聊</a>
+      <a href="#connect" class="nav-link">联系</a>
+      <button type="button" class="header-cta" data-open-phone>加我微信聊聊</button>
+    </nav>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="展开导航" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="about">
+  <div class="hero-grid"></div>
+
+  <svg class="hero-deco right" viewBox="0 0 360 300" aria-hidden="true">
+    <g stroke="#8FCBA6" stroke-width="1.3" fill="none" opacity=".7">
+      <path d="M40 70 C120 70 140 130 210 130 S300 60 340 50"/>
+      <path d="M40 150 C120 150 140 130 210 130 S300 200 340 210"/>
+      <path d="M40 230 C120 230 140 160 210 130"/>
+      <ellipse cx="210" cy="130" rx="70" ry="70" stroke-dasharray="3 7"/>
+    </g>
+    <g fill="#238353"><circle cx="210" cy="130" r="5"/><circle cx="340" cy="50" r="4"/><circle cx="340" cy="210" r="4"/></g>
+    <g fill="#8FCBA6" opacity=".8"><circle cx="40" cy="70" r="3.5"/><circle cx="40" cy="150" r="3.5"/><circle cx="40" cy="230" r="3.5"/></g>
+  </svg>
+
+  <svg class="hero-deco left" viewBox="0 0 260 200" aria-hidden="true">
+    <g stroke="#A8D9BB" stroke-width="1.2" fill="none" opacity=".7">
+      <path d="M0 160 C70 120 120 180 190 90 S240 40 260 30"/>
+      <path d="M0 185 C75 145 125 205 195 115 S240 65 260 55"/>
+    </g>
+    <g fill="#9FD3B3" opacity=".7">
+      <circle cx="30" cy="40" r="2.2"/><circle cx="50" cy="40" r="2.2"/><circle cx="70" cy="40" r="2.2"/>
+      <circle cx="30" cy="60" r="2.2"/><circle cx="70" cy="60" r="2.2"/>
+      <circle cx="30" cy="80" r="2.2"/><circle cx="50" cy="80" r="2.2"/><circle cx="70" cy="80" r="2.2"/>
+    </g>
+    <g fill="#238353"><circle cx="50" cy="60" r="2.8"/><circle cx="70" cy="100" r="2.8"/></g>
+  </svg>
+
+  <svg class="sticker sticker--sun sticker--float" data-easter viewBox="0 0 100 100" role="button" tabindex="0" aria-label="点一下有句话"><use href="#st-sun"/></svg>
+  <svg class="sticker sticker--cloud sticker--float" viewBox="0 0 100 100" aria-hidden="true"><use href="#st-cloud"/></svg>
+  <svg class="sticker sticker--star" viewBox="0 0 100 100" aria-hidden="true"><use href="#st-star"/></svg>
+  <svg class="sticker sticker--dino" data-easter viewBox="0 0 100 100" role="button" tabindex="0" aria-label="点一下有句话"><use href="#st-dino"/></svg>
+
+  <div class="container hero-content">
+    <div class="hero-badge"><span class="hero-badge-dot"></span>聊方向 · 聊团队 · 聊下一步</div>
+    <h1 class="hero-title">你好，我是 <span class="accent">weha</span></h1>
+    <p class="hero-subtitle">做 AI 工程方向的猎头，主要看 AI infra、Agent 与训推工程<br>大模型评测、Agent 算法、后训练也都在看 · 先聊你在做什么</p>
+    <div class="hero-cta-row">
+      <button type="button" class="btn btn-primary" data-open-phone>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-3.8-.8L3 21l1.9-4.6A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z"/></svg>
+        加微信聊聊
+      </button>
+      <a href="#focus" class="btn btn-secondary">
+        看看我关注的方向
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="4" x2="12" y2="20"/><polyline points="18 14 12 20 6 14"/></svg>
+      </a>
+    </div>
+    <p class="hero-wechat">也可以加微信 <code>jwh18372198225</code>　·　不方便说姓名和单位也没关系</p>
+    <div class="hero-quote">
+      <span class="mark">&ldquo;</span>
+      <span>比起榜单上的分数，我更关心这套系统是你亲手搭的哪一段，现在跑在多大规模上。</span>
+    </div>
+    <span class="crayon-note">不用准备简历，先聊聊就好 :)</span>
+    <div class="quick-asks">
+      <a href="#focus">训推怎么搭 →</a>
+      <a href="#focus">Agent 怎么做 →</a>
+      <a href="#focus">成本怎么算 →</a>
+      <a href="#focus">效果怎么评 →</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="snapshot" id="snapshot">
+      <div class="snapshot-label">30 秒认识我 <span>· 一页速览</span></div>
+      <div class="snapshot-grid">
+        <div class="snapshot-item">
+          <span class="snapshot-k">我在做</span>
+          <strong>AI 工程方向的猎头</strong>
+          <em>看 AI infra、Agent 与训推，长期跟一线团队</em>
+        </div>
+        <div class="snapshot-item">
+          <span class="snapshot-k">主要看</span>
+          <strong>AI infra · Agent 工程 · 后训练</strong>
+          <em>大模型评测也覆盖，能聊到具体工程问题</em>
+        </div>
+        <div class="snapshot-item">
+          <span class="snapshot-k">常聊的城市</span>
+          <strong>北京 · 上海 · 杭州 · 深圳</strong>
+          <em>按城市可以看下面的团队地图</em>
+        </div>
+        <div class="snapshot-item">
+          <span class="snapshot-k">怎么找到我</span>
+          <strong>加个微信，先聊起来</strong>
+          <em>jwh18372198225 · 备注一句想聊什么就行</em>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="focus">
+  <div class="container">
+    <svg class="sticker sticker--corner sticker--float" viewBox="0 0 100 100" aria-hidden="true"><use href="#st-star"/></svg>
+    <svg class="sticker sticker--edge" viewBox="0 0 100 100" aria-hidden="true"><use href="#st-sprout"/></svg>
+    <div class="section-head">
+      <span class="eyebrow">Directions</span>
+      <h2 class="section-title">我关注的方向</h2>
+      <p class="section-lead">把工程这一摊拆开看：训推怎么跑、Agent 怎么搭、模型怎么再调、效果怎么评。每个方向都说说平时在看什么、聊的时候会问什么。</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card card-featured">
+        <div class="card-top"><div class="card-icon">01</div><span class="card-label">AI Infra &amp; Serving</span></div>
+        <h3>AI infra：训练与推理工程</h3>
+        <ul class="sub-list">
+          <li><strong>训练</strong>：分布式训练怎么分工、数据并行与张量并行、Megatron 这类框架、跑起来稳不稳</li>
+          <li><strong>推理</strong>：先读懂问题、再一个字一个字往外吐，两段分开算；算过的存起来少算一遍；生成一千字花多少钱</li>
+          <li><strong>底层</strong>：算子优化、RDMA / NCCL 通信、GPU 调度、显存和带宽怎么取舍</li>
+          <li><strong>数据链路</strong>：训练数据怎么清洗去重、多模态素材怎么配比</li>
+        </ul>
+        <span class="open">我常问的：多大规模、跑什么模型、卡在算子还是调度、改之前是什么水平</span>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-icon">02</div><span class="card-label">Agent Engineering</span></div>
+        <h3>Agent 与智能体工程</h3>
+        <ul class="sub-list">
+          <li><strong>Agent 框架</strong>：从 0 到 1 搭企业级框架、工具调用、多业务线的长任务编排</li>
+          <li><strong>沙箱与隔离</strong>：Agent Sandbox、虚拟化与内核那一层，安全怎么兜住</li>
+          <li><strong>Coding Agent</strong>：代码智能体、在 IDE 里干活、效果怎么形成闭环</li>
+        </ul>
+        <span class="open">我常问的：框架是自己搭还是基于开源改，跑在什么业务上，最后怎么评效果</span>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-icon">03</div><span class="card-label">Post-training &amp; RL</span></div>
+        <h3>后训练与强化学习</h3>
+        <ul class="sub-list">
+          <li><strong>对齐</strong>：按人的偏好把回答调顺、打分标准靠不靠谱、DPO / PPO 这类方法怎么选</li>
+          <li><strong>RL / agentic RL</strong>：rollout 怎么跑、reward 怎么设计、线上反馈怎么接回来</li>
+          <li><strong>容易忽略的</strong>：榜单涨分但线上没用、调完通用能力回退、数据里混进了评测题</li>
+        </ul>
+        <span class="open">我常问的：reward 怎么定义、练完能力掉没掉、数据从哪来</span>
+      </div>
+      <div class="card card-cross">
+        <div class="card-top"><div class="card-icon">04</div><span class="card-label">Evaluation</span></div>
+        <h3>大模型评测</h3>
+        <ul class="sub-list">
+          <li><strong>用什么口径</strong>：有标准答案的题看答对多少，开放题看人怎么打分；别一套榜单套所有场景</li>
+          <li><strong>怎么落到线上</strong>：离线分数先放给一小部分用户试，再看速度和成本；留一组题定期人工复看</li>
+          <li><strong>容易失真的地方</strong>：让模型当裁判，它偏爱自己那类答案；评测题可能早被练过</li>
+        </ul>
+        <p class="card-note">Agent 与后训练的评测也顺带覆盖，不单独展开。</p>
+        <span class="open">我常问的：这个分数涨了，最后对业务到底有没有用</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="intro">
+  <div class="container">
+    <svg class="sticker sticker--corner" viewBox="0 0 100 100" aria-hidden="true"><use href="#st-sun"/></svg>
+    <svg class="sticker sticker--edge" viewBox="0 0 100 100" aria-hidden="true"><use href="#st-heart"/></svg>
+    <div class="section-head">
+      <span class="eyebrow">About Me</span>
+      <h2 class="section-title">自我介绍</h2>
+      <p class="section-lead">不写履历，说说我平时留意什么、能陪你聊点什么。</p>
+    </div>
+    <div class="intro-card">
+      <svg class="sticker sticker--crayon" viewBox="0 0 100 100" aria-hidden="true"><use href="#st-crayon"/></svg>
+      <span class="intro-mark" aria-hidden="true">&ldquo;</span>
+      <p class="intro-text">我是 weha，主要做 AI 工程方向的岗位对接，长期跟一线团队，手里这份表记着各家在开的工程岗——AI infra、训推框架、Agent 工程、数据方向，也覆盖大模型评测、Agent 算法和后训练。比起甩一份岗位清单，我更习惯先听你亲手搭过哪一段、现在想往哪儿走，再判断哪条线真的合适。平时也会同步各家团队的进展和组织变化，做个行业信息的交流窗口。哪怕你暂时不看机会，也欢迎加个微信，聊聊技术、见闻，交个同赛道的朋友。</p>
+      <div class="intro-foot">
+        <span class="intro-sign">weha · AI 工程方向</span>
+        <a class="intro-link" href="#connect">不看机会，也可以先加个微信 →</a>
+      </div>
+    </div>
+
+    <div class="code-card">
+      <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">about-weha.js</span><span class="code-tag">一段不正经的自我介绍</span></div>
+      <pre class="code-body"><code><span class="c-key">const</span> <span class="c-var">weha</span> = {
+  role: <span class="c-str">"AI 工程方向猎头"</span>,
+  focus: [<span class="c-str">"AI infra"</span>, <span class="c-str">"Agent 工程"</span>, <span class="c-str">"模型评测"</span>],
+  also: [<span class="c-str">"Agent 算法"</span>, <span class="c-str">"后训练"</span>],
+  read: <span class="c-str">"各家团队真实在开的工程岗与组织动态"</span>,
+  chat: <span class="c-str">"从你亲手搭过的那段系统聊起"</span>,
+  promises: [<span class="c-str">"照实说"</span>, <span class="c-str">"不硬推"</span>, <span class="c-str">"不外传"</span>],
+  <span class="c-key">if</span> (you.asking === <span class="c-str">"值不值得聊"</span>) <span class="c-key">return</span> <span class="c-str">"加个微信，发句想聊什么就行 :)"</span>
+};
+<span class="c-com">// 不是一段真代码，就是想让你 10 秒内知道我大概是谁、怎么聊</span></code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="who">
+  <div class="container">
+    <svg class="sticker sticker--corner" viewBox="0 0 100 100" aria-hidden="true"><use href="#st-cloud"/></svg>
+    <svg class="sticker sticker--edge" viewBox="0 0 100 100" aria-hidden="true"><use href="#st-star"/></svg>
+    <div class="section-head">
+      <span class="eyebrow">Who To Talk To</span>
+      <h2 class="section-title">可以和谁聊</h2>
+      <p class="section-lead">不管你在哪个方向，都从你在做的事聊起。</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card who-card">
+        <span class="tag">AI infra / 训推</span>
+        <h3>关心训练效率和推理成本</h3>
+        <p>我会问得具体些：多大的集群、跑什么模型、同时来多少请求、卡在算子还是调度、多快要有结果。</p>
+      </div>
+      <div class="card who-card">
+        <span class="tag">Agent 工程</span>
+        <h3>做 Agent 框架、沙箱、Coding Agent</h3>
+        <p>框架自己搭还是基于开源改、工具调用怎么闭环、长任务最后靠什么判断做好了。</p>
+      </div>
+      <div class="card who-card">
+        <span class="tag">后训练 / 算法</span>
+        <h3>做对齐、RL、agentic RL 的</h3>
+        <p>reward 怎么设计、练完通用能力掉多少、数据怎么配，这些比岗位清单更值得先聊清楚。</p>
+      </div>
+      <div class="card who-card">
+        <span class="tag">暂时不想动的人</span>
+        <h3>只想先了解行业在发生什么</h3>
+        <p>不做任何决定也没关系。先匿名聊点近况，也行。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section teams" id="teams">
+  <div class="container">
+    <svg class="sticker sticker--corner" viewBox="0 0 100 100" aria-hidden="true"><use href="#st-crayon"/></svg>
+    <svg class="sticker sticker--edge" viewBox="0 0 100 100" aria-hidden="true"><use href="#st-sprout"/></svg>
+    <div class="section-head">
+      <span class="eyebrow">Teams &amp; Cities</span>
+      <h2 class="section-title">常聊的一些团队</h2>
+      <p class="section-lead">按公司归类，写到具体团队、在做的方向和办公地点，围绕 AI 工程整理到 15 家。想细聊哪条线，直接说就行。</p>
+    </div>
+
+    <button type="button" class="scribble-bar" id="scribbleBar" aria-label="换一句随手记">
+      <svg class="scribble-quill" viewBox="0 0 40 40" aria-hidden="true"><use href="#st-sprout"/></svg>
+      <span class="scribble-label">随手记</span>
+      <span class="scribble-text" id="scribbleText">今天适合把方向再核一轮～</span>
+      <span class="scribble-hint" aria-hidden="true">点一下换一句 ↻</span>
+    </button>
+
+    <div class="teams-filters" role="group" aria-label="按城市筛选">
+      <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">全部 <span>15</span></button>
+      <button type="button" class="filter-chip" data-filter="beijing" aria-pressed="false">北京 <span>14</span></button>
+      <button type="button" class="filter-chip" data-filter="shanghai" aria-pressed="false">上海 <span>11</span></button>
+      <button type="button" class="filter-chip" data-filter="hangzhou" aria-pressed="false">杭州 <span>4</span></button>
+      <button type="button" class="filter-chip" data-filter="shenzhen" aria-pressed="false">深圳 <span>2</span></button>
+    </div>
+
+    <div class="teams-grid" id="teamsGrid">
+      <article class="team-card" data-city="shanghai beijing">
+        <div class="team-head">
+          <span class="team-index">01</span>
+          <div class="team-id"><h3>阶跃星辰</h3><span class="team-city">上海 · 北京</span></div>
+        </div>
+        <ul class="role-list">
+          <li class="role-item"><span class="role-name">AI 网络与训练平台</span><p>超大规模训练集群的自研网络系统、分布式训练/推理的通信优化，以及训练框架与推理提速。常见画像是做底层网络和大规模系统的人。</p></li>
+          <li class="role-item"><span class="role-name">推理优化 / Code Agent</span><p>大模型推理优化系统与基建、Code Agent 方向，聊的时候会先问跑什么模型、集群多大。</p></li>
+        </ul>
+      </article>
+
+      <article class="team-card" data-city="beijing hangzhou">
+        <div class="team-head">
+          <span class="team-index">02</span>
+          <div class="team-id"><h3>DeepSeek</h3><span class="team-city">北京 · 杭州</span></div>
+        </div>
+        <ul class="role-list">
+          <li class="role-item"><span class="role-name">算子与预训练优化</span><p>底层算子、预训练效率优化，杭州为主。会问具体负责哪一段、规模上去方法还成不成立。</p></li>
+          <li class="role-item"><span class="role-name">推理框架 / RL 与多模态</span><p>推理框架方向，以及 RL、多模态方向；关注训练与推理链路怎么衔接。</p></li>
+        </ul>
+      </article>
+
+      <article class="team-card" data-city="shanghai beijing">
+        <div class="team-head">
+          <span class="team-index">03</span>
+          <div class="team-id"><h3>小红书</h3><span class="team-city">上海 · 北京</span></div>
+        </div>
+        <ul class="role-list">
+          <li class="role-item"><span class="role-name">AI infra / 可观测</span><p>可观测（AI 基建方向）、数据库、基础架构，偏平台与稳定性那一段。</p></li>
+          <li class="role-item"><span class="role-name">数据与仓库</span><p>数据仓库、数据链路，和数据团队配合紧，会先问你负责哪一层。</p></li>
+        </ul>
+      </article>
+
+      <article class="team-card" data-city="shanghai beijing">
+        <div class="team-head">
+          <span class="team-index">04</span>
+          <div class="team-id"><h3>MiniMax</h3><span class="team-city">上海 · 北京</span></div>
+        </div>
+        <ul class="role-list">
+          <li class="role-item"><span class="role-name">AI infra 平台</span><p>AI infra 平台研发、Top Infra，以及大模型数据链路工程师。</p></li>
+          <li class="role-item"><span class="role-name">全栈 / 推理效率</span><p>前端或全栈、一次能读多长、生成一千字多少钱，会问改之前的水平。</p></li>
+        </ul>
+      </article>
+
+      <article class="team-card" data-city="beijing shanghai hangzhou shenzhen">
+        <div class="team-head">
+          <span class="team-index">05</span>
+          <div class="team-id"><h3>字节跳动</h3><span class="team-city">北京 · 上海 · 杭州 · 深圳</span></div>
+        </div>
+        <ul class="role-list">
+          <li class="role-item"><span class="role-name">Agent / 智能创作</span><p>Agent 高级技术专家、智能创作方向；多端与客户端 leader 也在看。</p></li>
+          <li class="role-item"><span class="role-name">模型部署与推理</span><p>模型部署与推理 leader、模型数据，以及 Seed 语音与多模态。</p></li>
+        </ul>
+      </article>
+
+      <article class="team-card" data-city="hangzhou beijing">
+        <div class="team-head">
+          <span class="team-index">06</span>
+          <div class="team-id"><h3>阿里 · 通义 / 千问</h3><span class="team-city">杭州 · 北京</span></div>
+        </div>
+        <ul class="role-list">
+          <li class="role-item"><span class="role-name">AI 工程与评测</span><p>通义实验室 AI 工程与评测技术专家、云端 Agent、大模型应用后端。</p></li>
+          <li class="role-item"><span class="role-name">AI OS / 应用工程</span><p>AIOS 资深系统架构师、应用工程专家，偏系统与平台结合。</p></li>
+        </ul>
+      </article>
+
+      <article class="team-card" data-city="hangzhou beijing shanghai">
+        <div class="team-head">
+          <span class="team-index">07</span>
+          <div class="team-id"><h3>蚂蚁集团</h3><span class="team-city">杭州 · 北京 · 上海</span></div>
+        </div>
+        <ul class="role-list">
+          <li class="role-item"><span class="role-name">大模型应用架构</span><p>财富 AI Lab 大模型应用架构师、知识与工具平台方向。</p></li>
+          <li class="role-item"><span class="role-name">推理 infra / 智能体</span><p>推理 infra、智能体与大模型应用（知识工程方向），偏落地这一段。</p></li>
+        </ul>
+      </article>
+
+      <article class="team-card" data-city="beijing shanghai">
+        <div class="team-head">
+          <span class="team-index">08</span>
+          <div class="team-id"><h3>九坤 · 至知</h3><span class="team-city">北京 · 上海</span></div>
+        </div>
+        <ul class="role-list">
+          <li class="role-item"><span class="role-name">至知创新研究院</span><p>AI infra（LLM）、Code 大模型算法与智能体研究员、大模型算法（Math）。</p></li>
+          <li class="role-item"><span class="role-name"> infra 基础架构</span><p>高性能基础架构与 AI 数据方向，先看方法细节而不是关键词。</p></li>
+        </ul>
+      </article>
+
+      <article class="team-card" data-city="shanghai beijing">
+        <div class="team-head">
+          <span class="team-index">09</span>
+          <div class="team-id"><h3>智元机器人</h3><span class="team-city">上海 · 北京</span></div>
+        </div>
+        <ul class="role-list">
+          <li class="role-item"><span class="role-name">训练 Infra</span><p>大规模分布式训练、训练效率方法、具身大模型训练框架。</p></li>
+          <li class="role-item"><span class="role-name">后训练 / Agent</span><p>具身智能后训练 Infra、AI Agent 开发，工程味比较重。</p></li>
+        </ul>
+      </article>
+
+      <article class="team-card" data-city="shanghai beijing">
+        <div class="team-head">
+          <span class="team-index">10</span>
+          <div class="team-id"><h3>ppio</h3><span class="team-city">上海 · 北京</span></div>
+        </div>
+        <ul class="role-list">
+          <li class="role-item"><span class="role-name">算子与推理框架</span><p>算子优化、推理框架，偏底层性能。</p></li>
+          <li class="role-item"><span class="role-name">Agent 沙箱</span><p>Agent Sandbox、虚拟化与内核工程师，系统方向。</p></li>
+        </ul>
+      </article>
+
+      <article class="team-card" data-city="shenzhen beijing">
+        <div class="team-head">
+          <span class="team-index">11</span>
+          <div class="team-id"><h3>腾讯 · 混元</h3><span class="team-city">深圳 · 北京</span></div>
+        </div>
+        <ul class="role-list">
+          <li class="role-item"><span class="role-name">大模型推理 / 平台</span><p>大模型推理、机器学习平台专家与架构师。</p></li>
+          <li class="role-item"><span class="role-name">混元应用</span><p>大模型应用开发、后台技术专家，偏应用落地。</p></li>
+        </ul>
+      </article>
+
+      <article class="team-card" data-city="beijing shanghai">
+        <div class="team-head">
+          <span class="team-index">12</span>
+          <div class="team-id"><h3>京东</h3><span class="team-city">北京 · 上海</span></div>
+        </div>
+        <ul class="role-list">
+          <li class="role-item"><span class="role-name">AI infra / 多模态训练</span><p>AI infra 一号位、原生多模态训练 infra，偏平台搭建。</p></li>
+          <li class="role-item"><span class="role-name">评测</span><p>评测高级技术专家，评测口径和线上反馈是常聊的话题。</p></li>
+        </ul>
+      </article>
+
+      <article class="team-card" data-city="beijing">
+        <div class="team-head">
+          <span class="team-index">13</span>
+          <div class="team-id"><h3>快手</h3><span class="team-city">北京</span></div>
+        </div>
+        <ul class="role-list">
+          <li class="role-item"><span class="role-name">训练与推理引擎</span><p>大模型训练引擎、推理引擎、生成式推荐训练引擎。</p></li>
+          <li class="role-item"><span class="role-name">AI infra</span><p>AI infra leader（搜广推）、私有化推理部署，关注规模与成本。</p></li>
+        </ul>
+      </article>
+
+      <article class="team-card" data-city="shanghai beijing">
+        <div class="team-head">
+          <span class="team-index">14</span>
+          <div class="team-id"><h3>米哈游</h3><span class="team-city">上海 · 北京</span></div>
+        </div>
+        <ul class="role-list">
+          <li class="role-item"><span class="role-name">AI infra 训推</span><p>AI infra 训推、AI data，以及高性能网络（物理网络）。</p></li>
+          <li class="role-item"><span class="role-name">AIGC 应用</span><p>AIGC 应用工程师、AI 集群运维，工程和研究边界比较近。</p></li>
+        </ul>
+      </article>
+
+      <article class="team-card" data-city="shanghai">
+        <div class="team-head">
+          <span class="team-index">15</span>
+          <div class="team-id"><h3>哔哩哔哩</h3><span class="team-city">上海</span></div>
+        </div>
+        <ul class="role-list">
+          <li class="role-item"><span class="role-name">搜推工程 / 推理 infra</span><p>搜索推荐工程、推理 infra，跟真实流量贴得近。</p></li>
+          <li class="role-item"><span class="role-name">AI 工程</span><p>AI 工程相关岗位，聊的时候会先问负责哪一段。</p></li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="teams-note">按公开资料整理，写的是这些团队长期在做的方向和常见职位画像，不是实时招聘清单。具体岗位、层级、招几个人和办公地点，聊的时候按最新情况说；哪些是我在跟的项目，也只在一对一里讲。</p>
+  </div>
+</section>
+
+<section class="section alt" id="why">
+  <div class="container">
+    <svg class="sticker sticker--corner" viewBox="0 0 100 100" aria-hidden="true"><use href="#st-star"/></svg>
+    <svg class="sticker sticker--edge" viewBox="0 0 100 100" aria-hidden="true"><use href="#st-heart"/></svg>
+    <div class="section-head">
+      <span class="eyebrow">How We Talk</span>
+      <h2 class="section-title">聊的时候我在意什么</h2>
+      <p class="section-lead">不喊口号，说说我实际怎么聊。</p>
+    </div>
+    <div class="grid grid-3 numbered">
+      <div class="card number-item">
+        <span class="num">01</span>
+        <h3>先听你做过什么</h3>
+        <p>从具体问题和你负责的那一段开始，不拿岗位清单里的关键词套人。方向是这么聊出来的。</p>
+      </div>
+      <div class="card number-item">
+        <span class="num">02</span>
+        <h3>给能用的横向信息</h3>
+        <p>同一个方向上，不同团队的做法和差别，包括不那么好看的部分，我会照实说。</p>
+      </div>
+      <div class="card number-item">
+        <span class="num">03</span>
+        <h3>不合适会直说</h3>
+        <p>不硬推，也不共享给第三方。可以先不透露姓名和现单位。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section connect" id="connect">
+  <div class="container">
+    <svg class="sticker sticker--corner" viewBox="0 0 100 100" aria-hidden="true"><use href="#st-sun"/></svg>
+    <div class="section-head">
+      <span class="eyebrow">Say Hi</span>
+      <h2 class="section-title">聊聊下一步</h2>
+      <p class="section-lead">想看机会，或者只是想聊聊行业里最近在发生什么，加个微信先聊起来就行。</p>
+    </div>
+    <div class="connect-box">
+      <svg class="sticker sticker--bubble sticker--float" viewBox="0 0 100 100" aria-hidden="true"><use href="#st-bubble"/></svg>
+      <h3>加个微信，先聊起来</h3>
+      <p>点一下存微信号。想聊的时候发一句就行，聊你在做什么、接下来想做什么，不用附简历。</p>
+      <button type="button" class="email-btn" data-open-phone>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-3.8-.8L3 21l1.9-4.6A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z"/></svg>
+        加微信聊聊
+      </button>
+      <div class="wechat-row">
+        <span class="wechat-label">微信 / WeChat</span>
+        <code class="wechat-id">jwh18372198225</code>
+        <button type="button" class="copy-btn" data-copy="jwh18372198225" aria-label="复制微信号">复制</button>
+      </div>
+      <p class="wechat-hint">加的时候备注一句想聊什么就行。</p>
+      <div class="before-talk">
+        <span class="before-talk-label">聊之前，可以先告诉我两件事</span>
+        <p>你在做什么，接下来想做什么。不用附简历，也不用先说姓名和单位。</p>
+      </div>
+      <div class="principles">
+        <div class="principle"><span class="principle-mark">✓</span><strong>照实说</strong><p>方向和差异，包括不那么好看的部分，都照实讲。</p></div>
+        <div class="principle"><span class="principle-mark">✓</span><strong>不硬推</strong><p>不合适就直说，不为了成单推你去做不想做的事。</p></div>
+        <div class="principle"><span class="principle-mark">✓</span><strong>不外传</strong><p>一对一聊，不共享给第三方，不写进任何公开列表。</p></div>
+      </div>
+      <div class="privacy">
+        团队方向都来自公开资料，这里不是实时招聘清单；具体岗位、层级和人数，聊的时候按最新情况说。
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <svg class="sticker sticker--heart" viewBox="0 0 100 100" aria-hidden="true"><use href="#st-heart"/></svg>
+    <p class="slogan">先把方向聊清楚，再谈下一步。</p>
+    <span class="crayon-note">随时来聊，别有压力 :)</span>
+    <p class="meta">© 2026 weha · 团队方向均来自公开资料，不含候选人信息与未公开岗位细节</p>
+    <div class="footer-nav">
+      <a href="#about">关于我</a>
+      <a href="#focus">关注方向</a>
+      <a href="#intro">自我介绍</a>
+      <a href="#who">和谁聊</a>
+      <a href="#teams">团队地图</a>
+      <a href="#connect">联系</a>
+    </div>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <div class="dock-panel" id="dockPanel" aria-hidden="true">
+    <div class="dock-head">
+      <span class="dock-title">随手逛逛</span>
+      <button type="button" class="dock-close" data-dock-close aria-label="关闭">&times;</button>
+    </div>
+    <p class="dock-note">不用准备简历，先看看哪儿有意思 :)</p>
+    <div class="dock-links">
+      <a href="#focus">看方向</a>
+      <a href="#teams">看团队</a>
+      <a href="#intro">认识一下</a>
+      <a href="#connect">怎么联系</a>
+    </div>
+    <div class="dock-actions">
+      <button type="button" class="copy-btn dock-mini" data-copy="jwh18372198225">复制微信</button>
+      <button type="button" class="dock-mini dock-mini-primary" data-open-phone>加微信聊聊</button>
+    </div>
+    <button type="button" class="dock-top" data-dock-top>回到顶部 ↑</button>
+  </div>
+  <button type="button" class="dock-toggle" id="dockToggle" aria-expanded="false" aria-controls="dockPanel" aria-label="打开随手逛逛">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="17" fill="#FFFFFF" opacity=".94"/>
+      <circle cx="14.5" cy="17" r="2.4" fill="#238353"/>
+      <circle cx="25.5" cy="17" r="2.4" fill="#238353"/>
+      <path d="M13 24 Q20 30 27 24" fill="none" stroke="#238353" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="9" cy="23" r="2.6" fill="#FFB0A0" opacity=".85"/>
+      <circle cx="31" cy="23" r="2.6" fill="#FFB0A0" opacity=".85"/>
+    </svg>
+    <span class="dock-tip">聊聊？</span>
+  </button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="phone-modal" id="phoneModal" role="dialog" aria-modal="true" aria-labelledby="phoneTitle" aria-hidden="true">
+  <div class="phone-backdrop" data-close-phone></div>
+  <div class="phone-card" tabindex="-1">
+    <button type="button" class="phone-close" data-close-phone aria-label="关闭">&times;</button>
+    <span class="phone-eyebrow">SAY HI ON WECHAT</span>
+    <h3 id="phoneTitle">加个微信，先聊起来</h3>
+    <p class="phone-lead">存一下微信号，想聊的时候发一句就行，不用急着约时间。</p>
+    <div class="wechat-row phone-wechat">
+      <code class="wechat-id">jwh18372198225</code>
+      <button type="button" class="copy-btn" data-copy="jwh18372198225">复制微信号</button>
+    </div>
+    <p class="phone-note">加的时候备注一句想聊什么就行。可以先不透露姓名和现单位，只聊方向；不用附简历。</p>
+  </div>
+</div>
+
+<script>/* 滚动入场：只有 JS 生效时才隐藏，避免脚本失效导致整页空白 */
+document.documentElement.classList.add('js-reveal');
+(function () {
+  var targets = document.querySelectorAll('.section-head, .grid, .intro-card, .code-card, .snapshot, .scribble-bar, .teams-filters, .teams-grid, .teams-note, .connect-box, .footer .container');
+  if (!targets.length) return;
+  if (!('IntersectionObserver' in window)) {
+    Array.prototype.forEach.call(targets, function (el) { el.classList.add('reveal', 'is-visible'); });
+    return;
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+  Array.prototype.forEach.call(targets, function (el) {
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+})();
+
+(function () {
+  var copyButtons = document.querySelectorAll('.copy-btn[data-copy]');
+  Array.prototype.forEach.call(copyButtons, function (btn) {
+    btn.addEventListener('click', function () {
+      var value = btn.getAttribute('data-copy');
+      var done = function () {
+        var original = btn.textContent;
+        btn.textContent = '已复制';
+        btn.classList.add('copied');
+        window.setTimeout(function () {
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(done, function () { fallbackCopy(value, done); });
+      } else {
+        fallbackCopy(value, done);
+      }
+    });
+  });
+  function fallbackCopy(value, done) {
+    var input = document.createElement('textarea');
+    input.value = value;
+    input.style.position = 'fixed';
+    input.style.opacity = '0';
+    document.body.appendChild(input);
+    input.select();
+    try { document.execCommand('copy'); done(); } catch (e) { /* clipboard unavailable */ }
+    document.body.removeChild(input);
+  }
+})();
+
+(function () {
+  var toggle = document.getElementById('mobileToggle');
+  var nav = document.getElementById('nav');
+  if (!toggle || !nav) return;
+
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a') || e.target.closest('[data-open-phone]')) {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  var links = Array.prototype.slice.call(nav.querySelectorAll('.nav-link[href^="#"]'));
+  var sections = links
+    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && sections.length) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+        });
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sections.forEach(function (s) { observer.observe(s); });
+  }
+})();
+
+
+(function () {
+  var modal = document.getElementById('phoneModal');
+  if (!modal) return;
+  var openers = document.querySelectorAll('[data-open-phone]');
+  var closers = modal.querySelectorAll('[data-close-phone]');
+  var lastFocus = null;
+
+  function open() {
+    lastFocus = document.activeElement;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('phone-open');
+    var card = modal.querySelector('.phone-card');
+    if (card) card.focus();
+  }
+  function close() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('phone-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  Array.prototype.forEach.call(openers, function (btn) {
+    btn.addEventListener('click', function (e) { e.preventDefault(); open(); });
+  });
+  Array.prototype.forEach.call(closers, function (el) {
+    el.addEventListener('click', close);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('open')) close();
+  });
+})();
+
+(function () {
+  var chips = document.querySelectorAll('.filter-chip[data-filter]');
+  var cards = document.querySelectorAll('#teamsGrid .team-card');
+  var grid = document.getElementById('teamsGrid');
+  if (!chips.length || !cards.length) return;
+
+  Array.prototype.forEach.call(chips, function (chip) {
+    chip.addEventListener('click', function () {
+      var filter = chip.getAttribute('data-filter');
+      Array.prototype.forEach.call(chips, function (c) {
+        var on = c === chip;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(cards, function (card) {
+        var cities = (card.getAttribute('data-city') || '').split(/\s+/);
+        card.classList.toggle('is-hidden', filter !== 'all' && cities.indexOf(filter) === -1);
+        card.classList.remove('card-pop');
+      });
+      if (!grid) return;
+      void grid.offsetWidth;
+      Array.prototype.forEach.call(cards, function (card) {
+        if (!card.classList.contains('is-hidden')) card.classList.add('card-pop');
+      });
+    });
+  });
+})();
+
+/* 随手记：点一下换一句，纯装饰，不承载关键信息 */
+(function () {
+  var bar = document.getElementById('scribbleBar');
+  var text = document.getElementById('scribbleText');
+  if (!bar || !text) return;
+  var notes = [
+    '今天适合把方向再核一轮～',
+    '最近常被问到：视频生成的效果到底怎么评',
+    '有人问我：不看机会能不能聊？能 :)',
+    '正在整理各家团队最近的方向变化',
+    '一句话：先聊你在做什么，再聊机会',
+    '榜单涨分不等于线上真有用，这句我常说'
+  ];
+  var i = 0;
+  bar.addEventListener('click', function () {
+    i = (i + 1) % notes.length;
+    text.classList.remove('swap');
+    void text.offsetWidth;
+    text.textContent = notes[i];
+    text.classList.add('swap');
+  });
+})();
+
+/* 右下角随手逛逛 */
+(function () {
+  var dock = document.getElementById('dock');
+  var toggle = document.getElementById('dockToggle');
+  var panel = document.getElementById('dockPanel');
+  if (!dock || !toggle || !panel) return;
+
+  function open() {
+    dock.classList.add('open');
+    toggle.setAttribute('aria-expanded', 'true');
+    panel.setAttribute('aria-hidden', 'false');
+  }
+  function close() {
+    dock.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    panel.setAttribute('aria-hidden', 'true');
+  }
+
+  toggle.addEventListener('click', function () {
+    if (dock.classList.contains('open')) close(); else open();
+  });
+
+  panel.addEventListener('click', function (e) {
+    if (e.target.closest('[data-dock-close]')) { close(); return; }
+    if (e.target.closest('[data-dock-top]')) {
+      close();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (e.target.closest('a') || e.target.closest('[data-open-phone]') || e.target.closest('[data-copy]')) close();
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!dock.contains(e.target) && dock.classList.contains('open')) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && dock.classList.contains('open')) close();
+  });
+})();
+
+/* 贴纸彩蛋 */
+(function () {
+  var toast = document.getElementById('toast');
+  if (!toast) return;
+  var timer = null;
+  function show(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    window.clearTimeout(timer);
+    timer = window.setTimeout(function () { toast.classList.remove('show'); }, 2800);
+  }
+  var lines = [
+    '别紧张，先聊聊就好 :)',
+    '今天也适合把行业地图看清楚一点',
+    '不用附简历，聊你在做的就行',
+    'Hi，看到你啦，随时来聊',
+    '方向，比岗位清单有意思多了'
+  ];
+  var n = 0;
+  function hit() { show(lines[n % lines.length]); n += 1; }
+  var eggs = document.querySelectorAll('[data-easter]');
+  Array.prototype.forEach.call(eggs, function (el) {
+    el.addEventListener('click', hit);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hit(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
